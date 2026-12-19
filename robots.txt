@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://ainanoorweb.github.io/foundora-x-website-setup
+Sitemap: https://ainanoorweb.github.io/foundora-x-website-setup/sitemap.xml
