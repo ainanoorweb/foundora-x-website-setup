@@ -96,6 +96,13 @@ Posts with `published: false` show in dev and are hidden in production.
 3. *Settings → Domains → Add* `foundorax.com` (or your domain). At your registrar, point an `A` record to `76.76.21.21` and `www` as a `CNAME` to `cname.vercel-dns.com`. Vercel issues HTTPS automatically.
 4. In Resend, verify the domain and use an address on it as `LEAD_FROM_EMAIL`.
 
+## Preview on GitHub Pages
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds a static copy (`npm run build:pages`) and
+publishes it to the `gh-pages` branch, served at `https://<owner>.github.io/<repo>/`.
+The static copy has no server, so forms open the visitor's email app with their answers prefilled instead of calling `/api/lead`.
+For the full version (real form delivery), deploy to Vercel as above.
+
 ## Project structure
 
 ```

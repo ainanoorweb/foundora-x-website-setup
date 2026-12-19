@@ -27,7 +27,9 @@ export function PageTransition() {
       if (url.pathname === location.pathname) return; // same page (hash / query): let Next handle it
       if (reduced) return;
       e.preventDefault();
-      target.current = url.pathname + url.search + url.hash;
+      const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+      const path = base && url.pathname.startsWith(base) ? url.pathname.slice(base.length) || "/" : url.pathname;
+      target.current = path + url.search + url.hash; // router.push adds basePath itself
       setPhase("in");
     };
     document.addEventListener("click", onClick, true);

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "build:pages": "bash scripts/build-pages.sh"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

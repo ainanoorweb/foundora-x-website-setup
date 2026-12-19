@@ -12,7 +12,10 @@ import { site } from "@/content/site";
 import { siteUrl } from "@/lib/utils";
 
 export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }));
+  const params = getPosts().map((p) => ({ slug: p.slug }));
+  // A static export needs at least one path; while every post is a draft, emit one that renders the 404 page.
+  if (!params.length && process.env.STATIC_EXPORT === "true") return [{ slug: "coming-soon" }];
+  return params;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

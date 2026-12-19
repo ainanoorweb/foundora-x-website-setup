@@ -1,5 +1,6 @@
 "use client";
 
+import { submitLead } from "@/lib/submit";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site, whatsappHref } from "@/content/site";
@@ -27,8 +28,8 @@ function Newsletter() {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email)) return setState("error");
     setState("sending");
-    const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "newsletter", name: "Newsletter subscriber", email }) }).catch(() => null);
-    setState(res?.ok ? "ok" : "error");
+    const res = await submitLead({ type: "newsletter", name: "Newsletter subscriber", email });
+    setState(res.ok ? "ok" : "error");
   }
   if (state === "ok") return <p className="text-[15px] text-[var(--accent-2)]">Thanks, you&apos;re on the list.</p>;
   return (

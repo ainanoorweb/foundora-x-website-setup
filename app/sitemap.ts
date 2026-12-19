@@ -4,6 +4,8 @@ import { portfolio } from "@/content/portfolio";
 import { getPosts } from "@/lib/content";
 import { siteUrl } from "@/lib/utils";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "", "/services", "/start", "/audit", "/packages", "/network", "/network/manufacturers", "/network/suppliers",
